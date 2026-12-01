@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-export function healthRouter(checkHealth: () => Promise<void>): Router {
+export const healthRouter = (checkHealth: () => Promise<void>): Router => {
   const router = Router();
   router.get("/health", async (_request, response) => {
     try {
@@ -12,4 +12,4 @@ export function healthRouter(checkHealth: () => Promise<void>): Router {
     }
   });
   return router;
-}
+};

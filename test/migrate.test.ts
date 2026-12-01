@@ -9,12 +9,12 @@ import { TEST_DATABASE_URL } from "./database-url.js";
 
 const pool = createPool(TEST_DATABASE_URL);
 
-async function tableNames(): Promise<string[]> {
+const tableNames = async (): Promise<string[]> => {
   const { rows } = await pool.query<{ tablename: string }>(
     "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename",
   );
   return rows.map((row) => row.tablename);
-}
+};
 
 beforeEach(async () => {
   await pool.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public");

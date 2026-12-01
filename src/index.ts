@@ -21,7 +21,7 @@ const server = app.listen(env.PORT, (error) => {
   console.log(`Listening on port ${env.PORT}`);
 });
 
-function shutdown(signal: NodeJS.Signals): void {
+const shutdown = (signal: NodeJS.Signals): void => {
   console.log(`${signal} received, shutting down`);
   // Exit before Docker's 10 second kill deadline if a connection will not drain.
   setTimeout(() => process.exit(1), 8000).unref();
@@ -34,7 +34,7 @@ function shutdown(signal: NodeJS.Signals): void {
       },
     );
   });
-}
+};
 
 process.once("SIGTERM", shutdown);
 process.once("SIGINT", shutdown);

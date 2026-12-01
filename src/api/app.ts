@@ -6,10 +6,10 @@ export interface AppDependencies {
   checkHealth: () => Promise<void>;
 }
 
-export function createApp({ checkHealth }: AppDependencies): Express {
+export const createApp = ({ checkHealth }: AppDependencies): Express => {
   const app = express();
   app.disable("x-powered-by");
   app.use(healthRouter(checkHealth));
   app.use(errorHandler);
   return app;
-}
+};

@@ -5,7 +5,7 @@ import { pingDatabase } from "../src/db/ping.js";
 import { createPool } from "../src/db/pool.js";
 import { TEST_DATABASE_URL } from "./database-url.js";
 
-async function getHealth(databaseUrl: string): Promise<{ status: number; body: unknown }> {
+const getHealth = async (databaseUrl: string): Promise<{ status: number; body: unknown }> => {
   const pool = createPool(databaseUrl);
   const server = createApp({ checkHealth: () => pingDatabase(pool) }).listen(0);
   try {
@@ -18,7 +18,7 @@ async function getHealth(databaseUrl: string): Promise<{ status: number; body: u
     server.close();
     await pool.end();
   }
-}
+};
 
 describe("GET /health", () => {
   it("returns 200 when the database answers", async () => {

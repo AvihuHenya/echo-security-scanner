@@ -1,7 +1,7 @@
 import pg from "pg";
 import { TEST_DATABASE_URL } from "./database-url.js";
 
-export default async function setup(): Promise<void> {
+const setup = async (): Promise<void> => {
   const url = new URL(TEST_DATABASE_URL);
   const database = url.pathname.slice(1);
   // Tests drop the schema, so refuse to run against anything but a test database.
@@ -19,4 +19,6 @@ export default async function setup(): Promise<void> {
   } finally {
     await client.end();
   }
-}
+};
+
+export default setup;

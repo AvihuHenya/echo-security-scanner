@@ -4,10 +4,10 @@ import type pg from "pg";
 const DEFAULT_DIRECTORY = new URL("./migrations/", import.meta.url);
 const LOCK_KEY = 727_001;
 
-export async function runMigrations(
+export const runMigrations = async (
   pool: pg.Pool,
   directory: URL = DEFAULT_DIRECTORY,
-): Promise<string[]> {
+): Promise<string[]> => {
   const files = (await readdir(directory)).filter((file) => file.endsWith(".sql")).sort();
   const client = await pool.connect();
   try {
@@ -33,4 +33,4 @@ export async function runMigrations(
     // Destroying the connection releases the advisory lock and rolls back any open transaction.
     client.release(true);
   }
-}
+};
