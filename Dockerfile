@@ -8,6 +8,12 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build && cp -r src/db/migrations dist/db/migrations
 
+# Runs the typecheck and the tests: docker compose run --rm test
+FROM build AS test
+COPY test ./test
+COPY vitest.config.ts ./
+CMD ["sh", "-c", "npm run typecheck && npm test"]
+
 FROM node:22-bookworm-slim
 # Trivy needs CA certificates to reach registries over HTTPS.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*

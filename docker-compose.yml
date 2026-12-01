@@ -32,6 +32,18 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Starts only when asked: docker compose run --rm test
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgres://scanner:scanner@postgres:5432/scanner_test
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres-data:
   trivy-cache:
