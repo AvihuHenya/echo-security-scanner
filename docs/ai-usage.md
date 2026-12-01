@@ -11,6 +11,24 @@ recommendation, and I made the choice. The decisions are in [decisions.md](decis
 the code, tests, Docker setup and docs, and ran everything it built: the stack, the tests, real Trivy
 scans, and a comparison of API output with direct SQL.
 
+## Skills I used
+
+Besides plain prompting, I used three skills for Claude Code (the first two are from Matt Pocock's
+skills collection):
+
+- **`grilling` ("grill me")**: to be questioned on the plan and the design decisions before building,
+  so the options and trade-offs were argued out first.
+- **`handoff`**: to write a handoff note at the end of a working session, so the next session could
+  resume from the repo state, the decisions made, the open questions and the next step instead of
+  from memory.
+- **`code-review`**: near the end, a review of everything since the first commit along two separate
+  axes, run by two parallel reviewers. *Standards* checks the code against `CLAUDE.md` plus a list of
+  code smells, and *Spec* checks it against the assignment and my recorded decisions. It found no
+  breach of the documented rules and a handful of smell-level suggestions. It also found one real gap,
+  which I confirmed by reading the code: a shutdown during the "vulnerability database unavailable"
+  path could still record failures. Its line numbers counted lines in the combined diff, not in the
+  files, so each finding had to be checked in the code before I trusted it.
+
 ## Where it helped
 
 - **Checking assumptions against real data.** Before the schema was settled, I ran Trivy on
