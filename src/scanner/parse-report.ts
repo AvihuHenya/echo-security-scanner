@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SEVERITIES, type Severity } from "../severity.js";
+import { SEVERITIES, type Severity } from "../shared/severity.js";
 
 export interface Cve {
   id: string;

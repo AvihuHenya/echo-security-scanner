@@ -1,5 +1,5 @@
 import type pg from "pg";
-import { SEVERITIES, type Severity } from "../severity.js";
+import { SEVERITIES, type Severity } from "../shared/severity.js";
 
 export interface ScanInfo {
   name: string;

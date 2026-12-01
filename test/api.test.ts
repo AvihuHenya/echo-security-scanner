@@ -8,7 +8,7 @@ import { createPool } from "../src/db/pool.js";
 import { createQueries } from "../src/db/queries.js";
 import { insertImages, saveScanFailure, saveScanSuccess } from "../src/db/scan-results.js";
 import type { Finding, ParsedReport } from "../src/scanner/parse-report.js";
-import type { Severity } from "../src/severity.js";
+import type { Severity } from "../src/shared/severity.js";
 import { TEST_DATABASE_URL } from "./database-url.js";
 
 const pool = createPool(TEST_DATABASE_URL);

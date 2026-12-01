@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SEVERITIES } from "../severity.js";
+import { SEVERITIES } from "../shared/severity.js";
 
 export const severityQuery = z.object({
   severity: z
