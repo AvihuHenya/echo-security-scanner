@@ -1,9 +1,5 @@
 import { z } from "zod";
-
-// Ordered from lowest to highest: the position is the rank.
-const SEVERITIES = ["UNKNOWN", "LOW", "MEDIUM", "HIGH", "CRITICAL"] as const;
-
-export type Severity = (typeof SEVERITIES)[number];
+import { SEVERITIES, type Severity } from "../severity.js";
 
 export interface Cve {
   id: string;

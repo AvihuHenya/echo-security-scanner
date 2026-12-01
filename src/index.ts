@@ -3,6 +3,7 @@ import { createApp } from "./api/app.js";
 import { runMigrations } from "./db/migrate.js";
 import { pingDatabase } from "./db/ping.js";
 import { createPool } from "./db/pool.js";
+import { createQueries } from "./db/queries.js";
 import { insertImages, saveScanFailure, saveScanSuccess } from "./db/scan-results.js";
 import { runCycle, type CycleDependencies } from "./scanner/cycle.js";
 import { IMAGES } from "./scanner/images.js";
@@ -23,7 +24,10 @@ const applied = await runMigrations(pool);
 console.log(`Migrations applied: ${applied.join(", ") || "none"}`);
 await insertImages(pool, IMAGES);
 
-const app = createApp({ checkHealth: () => pingDatabase(pool) });
+const app = createApp({
+  checkHealth: () => pingDatabase(pool),
+  queries: createQueries(pool),
+});
 const server = app.listen(env.PORT, (error) => {
   if (error) throw error;
   console.log(`Listening on port ${env.PORT}`);

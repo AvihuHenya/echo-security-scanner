@@ -3,11 +3,15 @@ import { describe, expect, it } from "vitest";
 import { createApp } from "../src/api/app.js";
 import { pingDatabase } from "../src/db/ping.js";
 import { createPool } from "../src/db/pool.js";
+import { createQueries } from "../src/db/queries.js";
 import { TEST_DATABASE_URL } from "./database-url.js";
 
 const getHealth = async (databaseUrl: string): Promise<{ status: number; body: unknown }> => {
   const pool = createPool(databaseUrl);
-  const server = createApp({ checkHealth: () => pingDatabase(pool) }).listen(0);
+  const server = createApp({
+    checkHealth: () => pingDatabase(pool),
+    queries: createQueries(pool),
+  }).listen(0);
   try {
     await once(server, "listening");
     const address = server.address();
