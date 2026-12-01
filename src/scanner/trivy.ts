@@ -7,14 +7,12 @@ import { z } from "zod";
 export interface Trivy {
   updateDatabase: (signal: AbortSignal) => Promise<void>;
   hasDatabase: (signal: AbortSignal) => Promise<boolean>;
-  /** Resolves with the parsed but unvalidated JSON report. */
   scanImage: (image: string, signal: AbortSignal) => Promise<unknown>;
 }
 
 export interface TrivyOptions {
   scanTimeoutMs: number;
   databaseTimeoutMs?: number;
-  /** Executable followed by any leading arguments. */
   command?: readonly [string, ...string[]];
 }
 
