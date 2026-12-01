@@ -107,7 +107,6 @@ export const createQueries = (pool: pg.Pool) => ({
     return [...images.values()];
   },
 
-  /** Resolves to undefined when the image is not one of the scanned images. */
   getImageCves: async (
     name: string,
     tag: string,
@@ -165,7 +164,6 @@ export const createQueries = (pool: pg.Pool) => ({
     return rows;
   },
 
-  /** Resolves to undefined when no image currently has a finding for the CVE. */
   getCveImages: async (cveId: string): Promise<CveImages | undefined> => {
     const { rows } = await pool.query<
       PackageColumns & {

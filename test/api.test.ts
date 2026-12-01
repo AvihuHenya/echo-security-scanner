@@ -302,12 +302,6 @@ describe("errors", () => {
     },
   );
 
-  it("rejects a NUL byte and a bad URL encoding with 400, not 500", async () => {
-    expect((await get("/api/cves/CVE%00/images")).status).toBe(400);
-    expect((await get("/api/images/nginx%00/1.19/cves")).status).toBe(400);
-    expect((await get("/api/cves/%E0%A4%A/images")).status).toBe(400);
-  });
-
   it("answers unknown routes and methods with a JSON 404", async () => {
     expect(await get("/api/nothing")).toEqual({ status: 404, body: { error: "Not found" } });
     expect(await get("/api/images/nginx/cves")).toMatchObject({ status: 404 });

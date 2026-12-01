@@ -400,7 +400,6 @@ curl http://localhost:3000/api/cves/CVE-2022-37434/images
 | Situation | Status |
 |---|---|
 | Unknown, empty or repeated `severity` | `400` |
-| A parameter with a NUL byte or a bad URL encoding | `400` |
 | Image not in the scanned list | `404` |
 | A CVE that no image currently has a finding for | `404` |
 | Unknown route or method | `404` |

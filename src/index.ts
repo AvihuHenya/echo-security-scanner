@@ -13,9 +13,9 @@ import { createTrivy } from "./scanner/trivy.js";
 const env = z
   .object({
     DATABASE_URL: z.url(),
-    PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-    SCAN_INTERVAL_SECONDS: z.coerce.number().int().min(1).max(86_400).default(900),
-    SCAN_TIMEOUT_SECONDS: z.coerce.number().int().min(1).max(3600).default(300),
+    PORT: z.coerce.number().int().positive().default(3000),
+    SCAN_INTERVAL_SECONDS: z.coerce.number().int().positive().default(900),
+    SCAN_TIMEOUT_SECONDS: z.coerce.number().int().positive().default(300),
   })
   .parse(process.env);
 

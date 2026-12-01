@@ -45,7 +45,7 @@ export const createTrivy = ({
         const child = execFile(
           executable,
           [...leadingArgs, ...args],
-          { env, timeout: timeoutMs, killSignal: "SIGKILL", maxBuffer: 10 * 1024 * 1024 },
+          { env, timeout: timeoutMs, killSignal: "SIGKILL" },
           (error, stdout, stderr) => {
             if (signal.aborted) reject(new Error("Trivy was aborted"));
             else if (!error) resolve(stdout);
@@ -74,7 +74,7 @@ export const createTrivy = ({
     },
 
     hasDatabase: async (signal) => {
-      const output = await run(["version", "--format", "json"], 30_000, signal);
+      const output = await run(["version", "--format", "json"], databaseTimeoutMs, signal);
       return versionSchema.parse(JSON.parse(output)).VulnerabilityDB !== undefined;
     },
 
@@ -96,7 +96,7 @@ export const createTrivy = ({
         await run(args, scanTimeoutMs, signal, { ...process.env, TMPDIR: directory });
         return JSON.parse(await readFile(reportPath, "utf8"));
       } finally {
-        await rm(directory, { recursive: true, force: true, maxRetries: 3 });
+        await rm(directory, { recursive: true, force: true });
       }
     },
   };

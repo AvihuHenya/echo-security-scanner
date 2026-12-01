@@ -1,7 +1,7 @@
 import { Router } from "express";
 import type { Queries } from "../db/queries.js";
 import { ApiError } from "./errors.js";
-import { cvePath, severityQuery } from "./validation.js";
+import { severityQuery } from "./validation.js";
 
 export const cvesRouter = (queries: Queries): Router => {
   const router = Router();
@@ -12,7 +12,7 @@ export const cvesRouter = (queries: Queries): Router => {
   });
 
   router.get("/cves/:cve_id/images", async (request, response) => {
-    const { cve_id } = cvePath.parse(request.params);
+    const { cve_id } = request.params;
     const result = await queries.getCveImages(cve_id);
     if (!result) throw new ApiError(404, `CVE "${cve_id}" not found`);
     response.json(result);

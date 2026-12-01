@@ -12,7 +12,6 @@ export interface AppDependencies {
 
 export const createApp = ({ checkHealth, queries }: AppDependencies): Express => {
   const app = express();
-  app.disable("x-powered-by");
   app.use(healthRouter(checkHealth));
   app.use("/api", imagesRouter(queries), cvesRouter(queries));
   app.use((_request, response) => {
