@@ -21,6 +21,8 @@ services:
     environment:
       DATABASE_URL: postgres://scanner:scanner@postgres:5432/scanner
       PORT: "3000"
+      SCAN_INTERVAL_SECONDS: ${SCAN_INTERVAL_SECONDS:-900}
+      SCAN_TIMEOUT_SECONDS: ${SCAN_TIMEOUT_SECONDS:-300}
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
