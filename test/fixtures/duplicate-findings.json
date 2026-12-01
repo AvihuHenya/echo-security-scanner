@@ -1,0 +1,17 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "example:duplicates",
+  "Results": [
+    {
+      "Type": "node-pkg",
+      "Vulnerabilities": [
+        { "VulnerabilityID": "CVE-2000-0001", "PkgName": "left", "InstalledVersion": "1.0.0", "Severity": "MEDIUM", "FixedVersion": "1.0.1" },
+        { "VulnerabilityID": "CVE-2000-0001", "PkgName": "left", "InstalledVersion": "1.0.0", "Severity": "HIGH", "Title": "Example title" },
+        { "VulnerabilityID": "CVE-2000-0001", "PkgName": "left", "InstalledVersion": "1.0.0", "Severity": "LOW" },
+        { "VulnerabilityID": "CVE-2000-0001", "PkgName": "left", "InstalledVersion": "2.0.0", "Severity": "LOW" },
+        { "VulnerabilityID": "CVE-2000-0002", "PkgName": "right", "InstalledVersion": "1.0.0", "Severity": "LOW" },
+        { "VulnerabilityID": "CVE-2000-0002", "PkgName": "right", "InstalledVersion": "1.0.0", "Severity": "LOW", "FixedVersion": "1.0.1" }
+      ]
+    }
+  ]
+}

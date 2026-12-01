@@ -1,0 +1,31 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": { "Version": "0.76.2" },
+  "CreatedAt": "2026-12-01T14:48:10.6013001+02:00",
+  "ArtifactName": "alpine:3.12",
+  "ArtifactType": "container_image",
+  "Metadata": { "OS": { "Family": "alpine", "Name": "3.12.12", "EOSL": true } },
+  "Results": [
+    {
+      "Target": "alpine:3.12 (alpine 3.12.12)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Packages": [{ "ID": "zlib@1.2.12-r0", "Name": "zlib", "Version": "1.2.12-r0" }],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2022-37434",
+          "PkgID": "zlib@1.2.12-r0",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.2.12-r0",
+          "FixedVersion": "1.2.12-r2",
+          "Status": "fixed",
+          "SeveritySource": "nvd",
+          "Title": "zlib: heap-based buffer over-read and overflow in inflate() in inflate.c via a large gzip header extra field",
+          "Description": "zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference).",
+          "Severity": "CRITICAL",
+          "VendorSeverity": { "amazon": 3, "nvd": 4, "redhat": 2 }
+        }
+      ]
+    }
+  ]
+}
